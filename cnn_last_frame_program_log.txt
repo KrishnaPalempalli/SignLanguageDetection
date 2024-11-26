@@ -1,0 +1,45 @@
+2024-11-24 15:55:03,456 - INFO - Using device: mps
+2024-11-24 15:55:03,476 - INFO - Total classes: 2000
+2024-11-24 15:55:03,717 - INFO - Training samples: 7716
+2024-11-24 15:55:03,717 - INFO - Validation samples: 133
+2024-11-24 15:55:03,717 - INFO - Testing samples: 4656
+2024-11-24 16:02:05,070 - INFO - Epoch 1, Validation Loss: 7.6073, Accuracy: 0.0000
+2024-11-24 16:09:24,677 - INFO - Epoch 2, Validation Loss: 7.6097, Accuracy: 0.0000
+2024-11-24 16:16:53,129 - INFO - Epoch 3, Validation Loss: 7.7080, Accuracy: 0.0000
+2024-11-24 16:17:30,815 - INFO - KeyboardInterrupt
+2024-11-25 17:22:40,662 - INFO - Using device: mps
+2024-11-25 17:22:40,668 - INFO - Total classes: 2000
+2024-11-25 17:22:40,777 - INFO - Training samples: 7716
+2024-11-25 17:22:40,777 - INFO - Validation samples: 133
+2024-11-25 17:22:40,777 - INFO - Testing samples: 4656
+2024-11-25 17:29:35,315 - INFO - Epoch 1, Validation Loss: 7.5991, Accuracy: 0.0000
+2024-11-25 17:36:27,928 - INFO - Epoch 2, Validation Loss: 7.6012, Accuracy: 0.0000
+2024-11-25 17:42:23,582 - INFO - KeyboardInterrupt
+2024-11-25 17:42:28,175 - INFO - Using device: mps
+2024-11-25 17:42:28,181 - INFO - Total classes: 2000
+2024-11-25 17:42:28,293 - INFO - Training samples: 7716
+2024-11-25 17:42:28,293 - INFO - Validation samples: 133
+2024-11-25 17:42:28,293 - INFO - Testing samples: 4656
+2024-11-25 17:49:14,589 - INFO - Epoch 1, Validation Loss: 7.6030, Accuracy: 0.0000
+2024-11-25 17:49:14,589 - INFO - Starting test evaluation...
+2024-11-25 17:53:09,818 - INFO - Test Loss: 7.5986, Test Accuracy: 0.0006
+2024-11-25 17:53:09,818 - INFO - Running test_last_frame_extraction...
+2024-11-25 17:53:09,824 - INFO - test_last_frame_extraction: Failed - Last frame does not match expected
+2024-11-25 17:53:09,824 - INFO - Running test_last_frame_extraction_corrupted_video...
+2024-11-25 17:53:09,830 - INFO - Warning: Unable to open video file corrupted_video.avi
+2024-11-25 17:53:09,830 - INFO - test_last_frame_extraction_corrupted_video: Failed - No error raised for corrupted video
+2024-11-25 17:53:09,830 - INFO - Running test_dataset_no_videos...
+2024-11-25 17:53:09,830 - INFO - test_dataset_no_videos: Passed
+2024-11-25 17:53:09,830 - INFO - Running test_model_initialization...
+2024-11-25 17:53:09,951 - INFO - test_model_initialization: Passed
+2024-11-25 17:53:09,953 - INFO - Running test_model_forward_pass_invalid_input...
+2024-11-25 17:53:10,053 - INFO - test_model_forward_pass_invalid_input: Passed
+2024-11-25 17:53:10,055 - INFO - Running test_model_overfitting_large_dataset...
+2024-11-25 17:54:34,163 - INFO - test_model_overfitting_large_dataset: Passed
+2024-11-25 17:54:34,270 - INFO - Test Results:
+2024-11-25 17:54:34,270 - INFO - test_last_frame_extraction: Failed - Last frame does not match expected
+2024-11-25 17:54:34,270 - INFO - test_last_frame_extraction_corrupted_video: Failed - No error raised for corrupted video
+2024-11-25 17:54:34,270 - INFO - test_dataset_no_videos: Passed
+2024-11-25 17:54:34,270 - INFO - test_model_initialization: Passed
+2024-11-25 17:54:34,270 - INFO - test_model_forward_pass_invalid_input: Passed
+2024-11-25 17:54:34,270 - INFO - test_model_overfitting_large_dataset: Passed
