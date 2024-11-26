@@ -1,0 +1,450 @@
+
+--- Decision Tree Results ---
+
+Training the classification decision tree
+
+Done training the classification decision tree
+
+Testing the classification decision tree
+
+Done testing the classification decision tree
+
+Decision Tree Test Accuracy: 71.54%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.66      0.60      0.63       445
+           1       0.94      0.97      0.95       437
+           2       0.65      0.80      0.72       404
+           3       0.96      0.79      0.87       500
+           4       0.45      0.65      0.53       466
+           5       0.89      0.84      0.87       574
+           6       0.88      0.90      0.89       475
+           7       0.96      0.76      0.85       483
+           8       0.84      0.71      0.77       484
+           9       0.59      0.71      0.64       511
+          10       0.89      0.80      0.84       534
+          11       0.98      0.63      0.77       505
+          12       0.77      0.38      0.51       299
+          13       0.55      0.52      0.53       254
+          14       0.75      0.59      0.66       441
+          15       0.92      0.57      0.71       387
+          16       0.62      0.80      0.70       416
+          17       0.71      0.53      0.61       506
+          18       0.61      0.26      0.36       506
+          19       0.50      0.92      0.65       473
+          20       0.48      0.68      0.56       496
+          21       0.63      0.68      0.66       517
+          22       0.97      0.91      0.94       484
+          23       0.70      0.73      0.71       433
+          24       0.57      0.88      0.69       515
+          25       0.88      0.72      0.79       472
+          26       0.58      0.73      0.65       328
+          28       0.92      0.74      0.82       341
+
+    accuracy                           0.72     12686
+   macro avg       0.74      0.71      0.71     12686
+weighted avg       0.75      0.72      0.72     12686
+
+
+--- Random Forest Results ---
+
+Training the random forest classification with 3 trees
+
+Done training the random forest classification
+
+Testing the random forest classification
+
+Done testing the random forest classification
+
+Random Forest Test Accuracy: 75.42%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.72      0.79      0.75       445
+           1       0.95      0.98      0.97       437
+           2       0.57      0.83      0.68       404
+           3       0.98      0.84      0.90       500
+           4       0.50      0.74      0.60       466
+           5       0.94      0.83      0.88       574
+           6       0.88      0.90      0.89       475
+           7       0.90      0.85      0.88       483
+           8       0.85      0.83      0.84       484
+           9       0.77      0.82      0.79       511
+          10       0.88      0.74      0.80       534
+          11       0.93      0.76      0.84       505
+          12       0.67      0.45      0.54       299
+          13       0.59      0.49      0.54       254
+          14       0.78      0.67      0.72       441
+          15       0.86      0.73      0.79       387
+          16       0.68      0.80      0.73       416
+          17       0.58      0.55      0.56       506
+          18       0.57      0.47      0.52       506
+          19       0.55      0.86      0.67       473
+          20       0.43      0.56      0.49       496
+          21       0.77      0.71      0.74       517
+          22       0.96      0.94      0.95       484
+          23       0.81      0.70      0.75       433
+          24       0.85      0.85      0.85       515
+          25       0.84      0.75      0.79       472
+          26       0.78      0.67      0.72       328
+          28       0.95      0.78      0.85       341
+
+    accuracy                           0.75     12686
+   macro avg       0.77      0.75      0.75     12686
+weighted avg       0.77      0.75      0.76     12686
+
+
+--- Decision Tree Results ---
+
+Training the classification decision tree
+
+Done training the classification decision tree
+
+Testing the classification decision tree
+
+Done testing the classification decision tree
+
+Decision Tree Test Accuracy: 71.03%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.61      0.53      0.57       459
+           1       0.88      0.92      0.90       456
+           2       0.65      0.79      0.71       428
+           3       0.96      0.81      0.88       506
+           4       0.65      0.44      0.52       472
+           5       0.92      0.90      0.91       579
+           6       0.89      0.91      0.90       513
+           7       0.93      0.77      0.84       493
+           8       0.79      0.66      0.72       498
+           9       0.68      0.65      0.66       528
+          10       0.91      0.72      0.80       541
+          11       0.97      0.66      0.78       527
+          12       0.65      0.56      0.61       377
+          13       0.45      0.50      0.48       301
+          14       0.68      0.74      0.71       474
+          15       0.91      0.70      0.79       421
+          16       0.73      0.85      0.79       431
+          17       0.62      0.61      0.61       530
+          18       0.48      0.58      0.53       524
+          19       0.39      0.84      0.53       480
+          20       0.47      0.58      0.52       517
+          21       0.63      0.66      0.65       525
+          22       0.96      0.92      0.94       506
+          23       0.65      0.75      0.70       452
+          24       0.66      0.73      0.69       539
+          25       0.84      0.73      0.78       474
+          26       0.68      0.53      0.60       380
+          28       0.90      0.69      0.78       394
+
+    accuracy                           0.71     13325
+   macro avg       0.73      0.70      0.71     13325
+weighted avg       0.74      0.71      0.72     13325
+
+
+--- Random Forest Results ---
+
+Training the random forest classification with 3 trees
+
+Done training the random forest classification
+
+Testing the random forest classification
+
+Done testing the random forest classification
+
+Random Forest Test Accuracy: 72.41%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.55      0.63      0.58       459
+           1       0.90      0.96      0.93       456
+           2       0.59      0.86      0.70       428
+           3       0.93      0.83      0.88       506
+           4       0.48      0.69      0.57       472
+           5       0.94      0.85      0.89       579
+           6       0.84      0.92      0.88       513
+           7       0.89      0.77      0.83       493
+           8       0.85      0.72      0.78       498
+           9       0.54      0.81      0.65       528
+          10       0.88      0.79      0.83       541
+          11       0.95      0.68      0.79       527
+          12       0.68      0.39      0.50       377
+          13       0.47      0.77      0.59       301
+          14       0.73      0.61      0.67       474
+          15       0.90      0.80      0.85       421
+          16       0.88      0.79      0.83       431
+          17       0.70      0.51      0.59       530
+          18       0.66      0.25      0.37       524
+          19       0.53      0.85      0.65       480
+          20       0.46      0.56      0.50       517
+          21       0.62      0.74      0.68       525
+          22       0.99      0.92      0.95       506
+          23       0.72      0.75      0.74       452
+          24       0.68      0.76      0.72       539
+          25       0.89      0.70      0.78       474
+          26       0.90      0.61      0.73       380
+          28       0.90      0.73      0.81       394
+
+    accuracy                           0.72     13325
+   macro avg       0.75      0.72      0.72     13325
+weighted avg       0.75      0.72      0.73     13325
+
+
+--- Decision Tree Results ---
+
+Training the classification decision tree
+
+Done training the classification decision tree
+
+Testing the classification decision tree
+
+Done testing the classification decision tree
+
+Decision Tree Test Accuracy: 24.10%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.00      0.00      0.00       459
+           1       0.37      0.75      0.49       456
+           2       0.24      0.18      0.21       428
+           3       0.41      0.64      0.50       506
+           4       0.00      0.00      0.00       472
+           5       0.00      0.00      0.00       579
+           6       0.43      0.52      0.47       513
+           7       0.33      0.40      0.36       493
+           8       0.15      0.87      0.26       498
+           9       0.00      0.00      0.00       528
+          10       0.29      0.59      0.38       541
+          11       0.44      0.51      0.47       527
+          12       0.00      0.00      0.00       377
+          13       0.00      0.00      0.00       301
+          14       0.00      0.00      0.00       474
+          15       0.00      0.00      0.00       421
+          16       0.00      0.00      0.00       431
+          17       0.00      0.00      0.00       530
+          18       0.17      0.17      0.17       524
+          19       0.07      0.52      0.13       480
+          20       0.00      0.00      0.00       517
+          21       0.96      0.22      0.35       525
+          22       0.93      0.60      0.73       506
+          23       0.10      0.07      0.08       452
+          24       0.00      0.00      0.00       539
+          25       0.00      0.00      0.00       474
+          26       0.00      0.00      0.00       380
+          28       0.26      0.49      0.34       394
+
+    accuracy                           0.24     13325
+   macro avg       0.18      0.23      0.18     13325
+weighted avg       0.19      0.24      0.18     13325
+
+
+--- Random Forest Results ---
+
+Training the random forest classification with 3 trees
+
+Done training the random forest classification
+
+Testing the random forest classification
+
+Done testing the random forest classification
+
+Random Forest Test Accuracy: 24.69%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.00      0.00      0.00       459
+           1       0.37      0.74      0.49       456
+           2       0.23      0.19      0.21       428
+           3       0.41      0.65      0.50       506
+           4       0.00      0.00      0.00       472
+           5       0.00      0.00      0.00       579
+           6       0.42      0.53      0.47       513
+           7       0.92      0.38      0.54       493
+           8       0.15      0.87      0.26       498
+           9       0.00      0.00      0.00       528
+          10       0.28      0.77      0.41       541
+          11       0.43      0.51      0.47       527
+          12       0.00      0.00      0.00       377
+          13       0.00      0.00      0.00       301
+          14       0.00      0.00      0.00       474
+          15       0.00      0.00      0.00       421
+          16       0.00      0.00      0.00       431
+          17       0.00      0.00      0.00       530
+          18       0.19      0.17      0.18       524
+          19       0.07      0.52      0.13       480
+          20       0.00      0.00      0.00       517
+          21       0.92      0.20      0.33       525
+          22       0.91      0.57      0.70       506
+          23       0.10      0.07      0.08       452
+          24       0.00      0.00      0.00       539
+          25       0.00      0.00      0.00       474
+          26       0.00      0.00      0.00       380
+          28       0.27      0.50      0.35       394
+
+    accuracy                           0.25     13325
+   macro avg       0.20      0.24      0.18     13325
+weighted avg       0.21      0.25      0.19     13325
+
+
+--- Decision Tree Results ---
+
+Training the classification decision tree
+
+Done training the classification decision tree
+
+Testing the classification decision tree
+
+Done testing the classification decision tree
+
+Decision Tree Test Accuracy: 24.10%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.00      0.00      0.00       459
+           1       0.37      0.75      0.49       456
+           2       0.24      0.18      0.21       428
+           3       0.41      0.64      0.50       506
+           4       0.00      0.00      0.00       472
+           5       0.00      0.00      0.00       579
+           6       0.43      0.52      0.47       513
+           7       0.33      0.40      0.36       493
+           8       0.15      0.87      0.26       498
+           9       0.00      0.00      0.00       528
+          10       0.29      0.59      0.38       541
+          11       0.44      0.51      0.47       527
+          12       0.00      0.00      0.00       377
+          13       0.00      0.00      0.00       301
+          14       0.00      0.00      0.00       474
+          15       0.00      0.00      0.00       421
+          16       0.00      0.00      0.00       431
+          17       0.00      0.00      0.00       530
+          18       0.17      0.17      0.17       524
+          19       0.07      0.52      0.13       480
+          20       0.00      0.00      0.00       517
+          21       0.96      0.22      0.35       525
+          22       0.93      0.60      0.73       506
+          23       0.10      0.07      0.08       452
+          24       0.00      0.00      0.00       539
+          25       0.00      0.00      0.00       474
+          26       0.00      0.00      0.00       380
+          28       0.26      0.49      0.34       394
+
+    accuracy                           0.24     13325
+   macro avg       0.18      0.23      0.18     13325
+weighted avg       0.19      0.24      0.18     13325
+
+
+--- Random Forest Results ---
+
+Training the random forest classification with 3 trees
+
+Done training the random forest classification
+
+Testing the random forest classification
+
+Done testing the random forest classification
+
+Random Forest Test Accuracy: 23.68%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.00      0.00      0.00       459
+           1       0.36      0.75      0.49       456
+           2       0.22      0.18      0.20       428
+           3       0.42      0.64      0.51       506
+           4       0.00      0.00      0.00       472
+           5       0.00      0.00      0.00       579
+           6       0.41      0.53      0.46       513
+           7       0.23      0.43      0.30       493
+           8       0.15      0.87      0.26       498
+           9       0.00      0.00      0.00       528
+          10       0.32      0.44      0.37       541
+          11       0.46      0.54      0.49       527
+          12       0.00      0.00      0.00       377
+          13       0.00      0.00      0.00       301
+          14       0.00      0.00      0.00       474
+          15       0.00      0.00      0.00       421
+          16       0.00      0.00      0.00       431
+          17       0.00      0.00      0.00       530
+          18       0.19      0.17      0.18       524
+          19       0.07      0.52      0.13       480
+          20       0.00      0.00      0.00       517
+          21       0.89      0.22      0.35       525
+          22       0.93      0.57      0.71       506
+          23       0.10      0.07      0.08       452
+          24       0.00      0.00      0.00       539
+          25       0.00      0.00      0.00       474
+          26       0.00      0.00      0.00       380
+          28       0.27      0.49      0.35       394
+
+    accuracy                           0.24     13325
+   macro avg       0.18      0.23      0.17     13325
+weighted avg       0.19      0.24      0.18     13325
+
+
+--- Random Forest Results ---
+
+Training the Random Forest Classifier
+
+Done training the Random Forest Classifier
+
+Testing the Random Forest Classifier
+
+Done testing the Random Forest Classifier
+
+Random Forest Test Accuracy: 96.46%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.98      0.58      0.72        73
+           1       0.92      0.80      0.85       139
+           2       0.94      0.46      0.62        98
+           3       1.00      0.93      0.96       188
+           4       0.92      0.84      0.88       114
+           5       0.98      0.97      0.97       241
+           6       0.99      0.71      0.82       126
+           7       0.95      0.89      0.92       189
+           8       0.99      0.89      0.94       188
+           9       0.99      0.97      0.98       165
+          10       0.99      0.98      0.98       459
+          11       0.94      1.00      0.97       456
+          12       0.99      1.00      0.99       428
+          13       0.99      0.98      0.99       506
+          14       0.99      0.99      0.99       472
+          15       0.96      1.00      0.98       579
+          16       0.98      0.99      0.98       513
+          17       0.98      0.99      0.99       493
+          18       0.99      0.98      0.98       498
+          19       1.00      0.98      0.99       528
+          20       0.98      0.96      0.97       541
+          21       1.00      1.00      1.00       527
+          22       0.96      0.94      0.95       377
+          23       0.95      0.94      0.94       301
+          24       0.95      0.99      0.97       474
+          25       0.99      0.98      0.99       421
+          26       0.98      0.99      0.99       431
+          27       0.95      0.91      0.93       530
+          28       0.92      0.98      0.95       524
+          29       1.00      0.99      0.99       480
+          30       0.84      0.95      0.89       517
+          31       0.90      0.94      0.92       525
+          32       0.97      0.98      0.98       506
+          33       0.94      0.99      0.96       452
+          34       0.99      1.00      0.99       539
+          35       0.99      0.98      0.99       474
+          36       0.97      0.99      0.98       380
+          38       0.95      0.99      0.97       394
+
+    accuracy                           0.96     14846
+   macro avg       0.97      0.93      0.94     14846
+weighted avg       0.97      0.96      0.96     14846
