@@ -1,0 +1,17 @@
+Testing Logs
+Loss	Accuracy
+7.5852	0.06%
+
+Training model...
+Epoch 1/10, Loss: 7.6423, Accuracy: 0.01%
+Epoch 2/10, Loss: 7.6082, Accuracy: 0.06%
+Epoch 3/10, Loss: 7.6057, Accuracy: 0.02%
+Epoch 4/10, Loss: 7.6031, Accuracy: 0.00%
+Epoch 5/10, Loss: 7.6011, Accuracy: 0.04%
+Epoch 6/10, Loss: 7.5995, Accuracy: 0.01%
+Epoch 7/10, Loss: 7.5979, Accuracy: 0.04%
+Epoch 8/10, Loss: 7.5965, Accuracy: 0.04%
+Epoch 9/10, Loss: 7.5954, Accuracy: 0.01%
+Epoch 10/10, Loss: 7.5944, Accuracy: 0.02%
+Evaluating model on test set...
+Test Loss: 7.5852, Test Accuracy: 0.06%
