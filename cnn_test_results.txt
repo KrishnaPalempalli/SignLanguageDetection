@@ -1,0 +1,19 @@
+Running test_model_initialization...
+Model initialized successfully with the expected architecture.
+test_model_initialization: Passed
+
+Running test_model_forward_pass...
+Forward pass successful. Output shape: (1, 6)
+test_model_forward_pass: Passed
+
+Running test_model_overfitting...
+Model successfully overfit the synthetic dataset. Final loss: 0.0005
+test_model_overfitting: Passed
+
+
+
+Test Results:
+test_model_initialization: Passed
+test_model_forward_pass: Passed
+test_model_overfitting: Passed
+
