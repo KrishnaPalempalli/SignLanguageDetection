@@ -1,0 +1,9 @@
+test_get_hand_coordinates_valid: PASSED 
+test_get_hand_coordinates_empty: PASSED 
+test_get_hand_coordinates_invalid: PASSED 
+test_process_image_valid: PASSED 
+test_process_image_consistency: PASSED 
+test_process_image_no_hand: PASSED 
+test_process_image_invalid: PASSED 
+test_split_data_valid: PASSED 
+test_split_data_invalid: PASSED 
