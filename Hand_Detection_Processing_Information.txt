@@ -1,0 +1,10 @@
+Processed 87000 images in total
+Time for Processing: 51 minutes, 32 seconds
+Processed 63675 images in total
+Time for Processing: 10 minutes, 49 seconds
+Processed 66272 images in total
+Time for Processing: 11 minutes, 1 seconds
+Processed 66272 images in total
+Time for Processing: 10 minutes, 36 seconds
+Processed 7509 images in total
+Time for Processing: 1 minutes, 51 seconds
