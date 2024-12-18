@@ -35,7 +35,7 @@ def get_relative_hand_features(points):
 # With this, we load/process all the images from the dataset and create an 80-20 train-test split to create the training and testing sets by each class.
 # We get the hand landmark/poisitions/coordinates features, remove any None values returned by either imread or MediaHandPipe due to not loading the image
 # or recognizing any hand landmarks, and store the rest of them in train and test pickle files for later use. All of this is done in parallel.
-# We also save how long this process takes and how many images we have processed in a text file.
+# We also save how long this process takes and how many images we have processed in a text file
 def split_data(dataset_path, n_jobs=-1, random_seed=42):
     x_train = []
     y_train = []
