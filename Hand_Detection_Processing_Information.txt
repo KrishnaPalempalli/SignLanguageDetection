@@ -8,3 +8,7 @@ Processed 66272 images in total
 Time for Processing: 10 minutes, 36 seconds
 Processed 7509 images in total
 Time for Processing: 1 minutes, 51 seconds
+Processed 2 images in total
+Time for Processing: 11 minutes, 6 seconds
+Processed 7509 images in total
+Time for Processing: 1 minutes, 48 seconds
