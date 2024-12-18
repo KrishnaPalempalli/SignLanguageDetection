@@ -1,27 +1,29 @@
 import os
+import torch
 from torchvision import transforms
 from PIL import Image
-import torch
 from torch.utils.data import Dataset, DataLoader
 import glob
 import cv2
 import torch.nn as nn
 import torch.optim as optim
 import torch.nn.functional as F
+import random
+import sys
+import logging
 
 # LOGGING FUNCTIONALITY
-import logging
 
 # Set up logging to log both to a file and the console
 logging.basicConfig(
     filename="program_log.txt",
-    level=logging.INFO,  # Logging level set to INFO
+    level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
 )
 
 class PrintLogger:
     def __init__(self):
-        self.console = True  # Enable/disable console output if needed
+        self.console = True
 
     def write(self, message):
         message = message.strip()
@@ -33,13 +35,13 @@ class PrintLogger:
     def flush(self):
         pass
 
-import sys
 sys.stdout = PrintLogger()
 sys.stderr = PrintLogger()
 
-device = torch.device("mps" if torch.mps.is_available() else "cpu")
+device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 print(f"Using device: {device}")
 
+# Custom Dataset for ASL videos to extract the last frame.
 class ASLVideoDataset(Dataset):
     def __init__(self, video_list, transform=None):
         self.video_list = video_list
@@ -48,15 +50,12 @@ class ASLVideoDataset(Dataset):
         self.num_classes = len(self.classes)
 
     def _get_classes(self, video_list):
-        # Extracted unique class labels and return a sorted list for consistent indexing
         return sorted(list(set(label for _, label in video_list)))
 
     def _extract_last_frame(self, video_path):
         cap = cv2.VideoCapture(video_path)
-        # Error handling in case video file can't be opened
         if not cap.isOpened():
-            print(f"Warning: Unable to open video file {video_path}")
-            return None
+            raise ValueError(f"Unable to open video file: {video_path}")
 
         frame = None
         while cap.isOpened():
@@ -67,8 +66,7 @@ class ASLVideoDataset(Dataset):
         cap.release()
 
         if frame is None:
-            print(f"Warning: No frames found in video {video_path}")
-            return None
+            raise ValueError(f"No frames found in video file: {video_path}")
 
         frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)  # Convert BGR to RGB
         return Image.fromarray(frame)
@@ -87,14 +85,71 @@ class ASLVideoDataset(Dataset):
         label_idx = self.classes.index(label)
         return last_frame, torch.tensor(label_idx)
 
+# A reusable class to create train, validation, and test datasets and loaders.
+class ASLDatasetManager:
+    def __init__(self, base_path, transform=None, batch_size=32, train_split=0.7, val_split=0.1):
+        self.base_path = base_path
+        self.transform = transform
+        self.batch_size = batch_size
+        self.train_split = train_split
+        self.val_split = val_split
+
+    def get_subset_classes(self, num_classes):
+        all_classes = [d for d in os.listdir(self.base_path) if os.path.isdir(os.path.join(self.base_path, d))]
+        if len(all_classes) < num_classes:
+            raise ValueError(f"Dataset has only {len(all_classes)} classes, cannot fetch {num_classes}")
+        return sorted(random.sample(all_classes, num_classes))  # Randomly select the requested number of classes
+
+    def _split_data(self, classwise_data):
+        train_data, val_data, test_data = [], [], []
+
+        for label, videos in classwise_data.items():
+            num_videos = len(videos)
+            num_train = int(self.train_split * num_videos)
+            num_val = int(self.val_split * num_videos)
+            num_test = num_videos - (num_train + num_val)
+
+            train_data.extend([(video, label) for video in videos[:num_train]])
+            val_data.extend([(video, label) for video in videos[num_train:num_train + num_val]])
+            test_data.extend([(video, label) for video in videos[num_train + num_val:]])
+
+        return train_data, val_data, test_data
+
+    def create_datasets(self, num_classes):
+        selected_classes = self.get_subset_classes(num_classes)
+        classwise_data = {}
+
+        for class_dir in selected_classes:
+            class_path = os.path.join(self.base_path, class_dir)
+            video_files = glob.glob(os.path.join(class_path, "*.mp4"))
+            classwise_data[class_dir] = video_files
+        train_data, val_data, test_data = self._split_data(classwise_data)
+
+        train_dataset = ASLVideoDataset(train_data, transform=self.transform)
+        val_dataset = ASLVideoDataset(val_data, transform=self.transform)
+        test_dataset = ASLVideoDataset(test_data, transform=self.transform)
+        return train_dataset, val_dataset, test_dataset
+
+    def create_dataloaders(self, num_classes):
+        train_dataset, val_dataset, test_dataset = self.create_datasets(num_classes)
+
+        train_loader = DataLoader(train_dataset, batch_size=self.batch_size, shuffle=True)
+        val_loader = DataLoader(val_dataset, batch_size=self.batch_size, shuffle=False)
+        test_loader = DataLoader(test_dataset, batch_size=self.batch_size, shuffle=False)
+
+        return train_loader, val_loader, test_loader, len(train_dataset), len(val_dataset), len(test_dataset)
+
+
 transform_pipeline = transforms.Compose([
     transforms.Resize((128, 128)),
     transforms.ToTensor(),
     transforms.Normalize((0.5,), (0.5,)),
 ])
 
-video_dataset_path = "asl_video_dataset/SL"
+# Dataset preparation where we get the videos, split them into their proper datasets
+# And we create the DataLoader objects
 
+video_dataset_path = "asl_video_dataset/SL"
 total_classes = len([d for d in os.listdir(video_dataset_path) if os.path.isdir(os.path.join(video_dataset_path, d))])
 
 print(f"Total classes: {total_classes}")
@@ -105,7 +160,6 @@ for class_dir in os.listdir(video_dataset_path):
         video_files = glob.glob(os.path.join(class_path, "*.mp4"))
         classwise_data[class_dir] = video_files
 
-# Splits the dataset by class, with 70% training, 10% validation, and 20% testing
 train_data, val_data, test_data = [], [], []
 for label, videos in classwise_data.items():
     num_videos = len(videos)
@@ -129,108 +183,153 @@ print(f"Training samples: {len(train_dataset)}")
 print(f"Validation samples: {len(val_dataset)}")
 print(f"Testing samples: {len(test_dataset)}")
 
-
-# This defines the CNN model
+# The CNN model with 2 convolutional layers and 2 fully connected layers
 class ASLCNN(nn.Module):
-    def __init__(self):
+    def __init__(self, num_classes, dropout_rate=0.3):
         super(ASLCNN, self).__init__()
-        self.conv1 = nn.Conv2d(
-            3, 32, kernel_size=3, stride=1, padding=1
-        )  # these convolutional layers learn the image features
+        self.conv1 = nn.Conv2d(3, 32, kernel_size=3, stride=1, padding=1)
         self.pool = nn.MaxPool2d(2, 2)
         self.conv2 = nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1)
-        # have fully connected layers for classification
-        self.dropout = nn.Dropout(p=0.3)  # Dropout layer to reduce overfitting
-        self.fc1 = nn.Linear(64 * 32 * 32, 512)
-        self.fc2 = nn.Linear(
-            512, total_classes
-        )  # this is the output layer based on number of classes
+        self.dropout = nn.Dropout(p=dropout_rate)
+
+        # Implements dynamically calculated dimensions for the first fully connected layer
+        self.flattened_dim = None
+        self.fc1 = nn.Linear(1, 1)  # Temporary values to initialize fc1
+        self.fc2 = nn.Linear(512, num_classes)
 
     def forward(self, x):
-        # starts off by passing data through convolutional and pooling layers
         x = self.pool(F.relu(self.conv1(x)))
         x = self.pool(F.relu(self.conv2(x)))
-        # after it then flattens the output for fully connected layers
-        x = x.view(-1, 64 * 32 * 32)
+        if self.flattened_dim is None:
+            self.flattened_dim = x.view(x.size(0), -1).size(1)
+            self.fc1 = nn.Linear(self.flattened_dim, 512).to(x.device)  # Updates fc1 dynamically
+        x = x.view(x.size(0), -1)  # Flatten the tensor
         x = self.dropout(x)
-        x = F.relu(self.fc1(x))  # these two lines goes through fully connected layers
+        x = F.relu(self.fc1(x))
         x = self.fc2(x)
         return x
 
+# Training and Testing Class
+class ASLModelTrainer:
+    def __init__(self, model, train_loader, val_loader, test_loader, device):
+        self.model = model.to(device)
+        self.train_loader = train_loader
+        self.val_loader = val_loader
+        self.test_loader = test_loader
+        self.device = device
+        self.loss_function = nn.CrossEntropyLoss()
+        self.optimizer = optim.Adam(self.model.parameters(), lr=0.001)
+        self.scheduler = optim.lr_scheduler.StepLR(self.optimizer, step_size=10, gamma=0.5)
 
-# here we initialize the model, loss, and optimizer
-model = ASLCNN().to(device)
-loss_function = nn.CrossEntropyLoss()
-optimizer = optim.Adam(model.parameters(), lr=0.001)
-scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=10, gamma=0.5)
-
-# Training loop
-epochs = 1
-best_val_loss = float("inf")
-patience = 3
-early_stop_counter = 0
-
-for epoch in range(epochs):
-    # getting into training
-    model.train()  # starts off by stting the model to training mode
-    # from here this loop  moves the data to the selected device, resets
-    # the gradients, computes the loss, backpropogates the gradients and then updates the model weights
-    for images, labels in train_loader:
-        images, labels = images.to(device), labels.to(device)
-        optimizer.zero_grad()
-        outputs = model(images)  # Forward pass
-        loss = loss_function(outputs, labels)
-        loss.backward()
-        optimizer.step()
-
-    # Validation loop which evaluates model performance on validation set
-    model.eval() 
-    val_loss = 0
-    correct_predictions = 0
-    with torch.no_grad():
-        for images, labels in val_loader:
-            images, labels = images.to(device), labels.to(device)
-            # this portion gets model predictions, computes validation loss, and calculates the number of correct predictions
-            outputs = model(images)
-            val_loss += loss_function(outputs, labels).item()
-            predicted_labels = outputs.argmax(dim=1, keepdim=True)
-            correct_predictions += (
-                predicted_labels.eq(labels.view_as(predicted_labels)).sum().item()
-            )
-    # this displays the epoch results
-    avg_val_loss = val_loss / len(val_loader)
-    val_accuracy = correct_predictions / len(val_data)
-    print(
-        f"Epoch {epoch+1}, Validation Loss: {avg_val_loss:.4f}, Accuracy: {val_accuracy:.4f}"
-    )
-
-    # this checks for early stopping
-    if avg_val_loss < best_val_loss:
-        best_val_loss = avg_val_loss
+    def train(self, epochs=1, patience=3):
+        best_val_loss = float("inf")
         early_stop_counter = 0
-    else:
-        early_stop_counter += 1
-        if early_stop_counter >= patience:
-            print("Early stopping triggered.")
-            break
 
-    # this steps the learning rate scheduler
-    scheduler.step()
+        for epoch in range(epochs):
+            self.model.train()
+            for images, labels in self.train_loader:
+                images, labels = images.to(self.device), labels.to(self.device)
+                self.optimizer.zero_grad()
+                outputs = self.model(images)
+                loss = self.loss_function(outputs, labels)
+                loss.backward()
+                self.optimizer.step()
 
-# Test evaluation
-print("\nStarting test evaluation...")
-model.eval()
-test_loss = 0
-correct = 0
-with torch.no_grad():
-    for images, labels in test_loader:
-        images, labels = images.to(device), labels.to(device)
-        outputs = model(images)
-        test_loss += loss_function(outputs, labels).item()
-        pred = outputs.argmax(dim=1, keepdim=True)
-        correct += pred.eq(labels.view_as(pred)).sum().item()
+            val_loss, val_accuracy = self.evaluate(self.val_loader)
+            print(f"Epoch {epoch+1}, Validation Loss: {val_loss:.4f}, Accuracy: {val_accuracy:.4f}")
 
-# here we calculate and print test loss and accuracy
-avg_test_loss = test_loss / len(test_loader)
-test_accuracy = correct / len(test_data)
-print(f"Test Loss: {avg_test_loss:.4f}, Test Accuracy: {test_accuracy:.4f}")
+            # Explicitly reset the model to training mode after evaluation
+            self.model.train()
+
+            if val_loss < best_val_loss:
+                best_val_loss = val_loss
+                early_stop_counter = 0
+            else:
+                early_stop_counter += 1
+                if early_stop_counter >= patience:
+                    print("Early stopping triggered.")
+                    break
+
+            self.scheduler.step()
+
+    def evaluate(self, loader):
+        self.model.eval()
+        loss = 0
+        correct_predictions = 0
+        with torch.no_grad():
+            for images, labels in loader:
+                images, labels = images.to(self.device), labels.to(self.device)
+                outputs = self.model(images)
+                loss += self.loss_function(outputs, labels).item()
+                predicted_labels = outputs.argmax(dim=1, keepdim=True)
+                correct_predictions += predicted_labels.eq(labels.view_as(predicted_labels)).sum().item()
+        avg_loss = loss / len(loader)
+        accuracy = correct_predictions / len(loader.dataset)
+        return avg_loss, accuracy
+
+    def test(self):
+        print("\nStarting test evaluation...")
+        test_loss, test_accuracy = self.evaluate(self.test_loader)
+        print(f"Test Loss: {test_loss:.4f}, Test Accuracy: {test_accuracy:.4f}")
+
+    # Helper function that performs grid search over hyperparameters
+    # Iterates over learning rates, dropout rates, batch sizes, and optimizers to find best config
+    def grid_search(self, n_classes, train_data, val_data, learning_rates, dropout_rates, batch_sizes, optimizers, epochs=5):
+        best_accuracy = 0
+        best_params = {}
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+        print("Starting Grid Search with Gradient Descent Variants...\n")
+        for lr in learning_rates:
+            for dropout in dropout_rates:
+                for batch_size in batch_sizes:
+                    for optimizer_name in optimizers:
+                        print(f"Training with lr={lr}, dropout={dropout}, batch_size={batch_size}, optimizer={optimizer_name}")
+
+                        train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True)
+                        val_loader = DataLoader(val_data, batch_size=batch_size, shuffle=False)
+
+                        model = ASLCNN(num_classes=n_classes, dropout_rate=dropout).to(device)
+                        if optimizer_name == "Adam":
+                            optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+                        elif optimizer_name == "SGD":
+                            optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=0.9)
+                        elif optimizer_name == "RMSprop":
+                            optimizer = torch.optim.RMSprop(model.parameters(), lr=lr)
+
+                        criterion = torch.nn.CrossEntropyLoss()
+
+                        for epoch in range(epochs):
+                            model.train()
+                            for images, labels in train_loader:
+                                images, labels = images.to(device), labels.to(device)
+                                optimizer.zero_grad()
+                                outputs = model(images)
+                                loss = criterion(outputs, labels)
+                                loss.backward()
+                                optimizer.step()
+
+                        model.eval()
+                        total = 0
+                        correct = 0
+                        with torch.no_grad():
+                            for images, labels in val_loader:
+                                images, labels = images.to(device), labels.to(device)
+                                outputs = model(images)
+                                _, preds = torch.max(outputs, 1)
+                                correct += (preds == labels).sum().item()
+                                total += labels.size(0)
+
+                        val_accuracy = correct / total
+                        print(f"Validation Accuracy: {val_accuracy:.4f}")
+
+                        if val_accuracy > best_accuracy:
+                            best_accuracy = val_accuracy
+                            best_params = {"lr": lr, "dropout": dropout, "batch_size": batch_size, "optimizer": optimizer_name}
+                            torch.save(model.state_dict(), "best_model.pt")
+
+        print("\nGrid Search Complete!")
+        print(f"Best Validation Accuracy: {best_accuracy:.4f}")
+        print(f"Best Parameters: {best_params}")
+
+        return {"best_params": best_params, "best_accuracy": best_accuracy}
