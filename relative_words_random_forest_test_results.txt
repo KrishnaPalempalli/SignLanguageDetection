@@ -1,0 +1,3 @@
+test_get_relative_hand_features_valid: PASSED 
+test_get_relative_hand_features_identical_points: PASSED 
+test_get_relative_hand_features_known_input: PASSED 
