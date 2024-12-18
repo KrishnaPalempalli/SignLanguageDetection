@@ -448,3 +448,243 @@ Classification Report:
     accuracy                           0.96     14846
    macro avg       0.97      0.93      0.94     14846
 weighted avg       0.97      0.96      0.96     14846
+--- Random Forest Results ---
+
+Training the Random Forest Model
+
+Done training the Random Forest Model
+
+Testing the Random Forest Model
+
+Done testing the Random Forest Model
+
+Random Forest Test Accuracy: 95.14%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.93      0.97      0.95        73
+           1       0.92      0.94      0.93       139
+           2       0.93      0.93      0.93        98
+           3       0.98      0.98      0.98       188
+           4       0.90      0.93      0.91       114
+           5       0.99      1.00      0.99       241
+           6       0.93      0.89      0.91       126
+           7       0.92      0.93      0.93       189
+           8       0.96      0.93      0.95       188
+           9       0.99      0.97      0.98       165
+          10       1.00      1.00      1.00         1
+
+    accuracy                           0.95      1522
+   macro avg       0.95      0.95      0.95      1522
+weighted avg       0.95      0.95      0.95      1522
+
+
+--- Random Forest Results ---
+
+Training the Random Forest Model
+
+Done training the Random Forest Model
+
+Testing the Random Forest Model
+
+Done testing the Random Forest Model
+
+Random Forest Test Accuracy: 95.14%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.93      0.97      0.95        73
+           1       0.92      0.94      0.93       139
+           2       0.93      0.93      0.93        98
+           3       0.98      0.98      0.98       188
+           4       0.90      0.93      0.91       114
+           5       0.99      1.00      0.99       241
+           6       0.93      0.89      0.91       126
+           7       0.92      0.93      0.93       189
+           8       0.96      0.93      0.95       188
+           9       0.99      0.97      0.98       165
+          10       1.00      1.00      1.00         1
+
+    accuracy                           0.95      1522
+   macro avg       0.95      0.95      0.95      1522
+weighted avg       0.95      0.95      0.95      1522
+
+
+--- Random Forest Results ---
+
+Training the Random Forest Model
+
+Done training the Random Forest Model
+
+Testing the Random Forest Model
+
+Done testing the Random Forest Model
+
+Random Forest Test Accuracy: 96.46%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.98      0.58      0.72        73
+           1       0.92      0.80      0.85       139
+           2       0.94      0.46      0.62        98
+           3       1.00      0.93      0.96       188
+           4       0.92      0.84      0.88       114
+           5       0.98      0.97      0.97       241
+           6       0.99      0.71      0.82       126
+           7       0.95      0.89      0.92       189
+           8       0.99      0.89      0.94       188
+           9       0.99      0.97      0.98       165
+          10       0.99      0.98      0.98       459
+          11       0.94      1.00      0.97       456
+          12       0.99      1.00      0.99       428
+          13       0.99      0.98      0.99       506
+          14       0.99      0.99      0.99       472
+          15       0.96      1.00      0.98       579
+          16       0.98      0.99      0.98       513
+          17       0.98      0.99      0.99       493
+          18       0.99      0.98      0.98       498
+          19       1.00      0.98      0.99       528
+          20       0.98      0.96      0.97       541
+          21       1.00      1.00      1.00       527
+          22       0.96      0.94      0.95       377
+          23       0.95      0.94      0.94       301
+          24       0.95      0.99      0.97       474
+          25       0.99      0.98      0.99       421
+          26       0.98      0.99      0.99       431
+          27       0.95      0.91      0.93       530
+          28       0.92      0.98      0.95       524
+          29       1.00      0.99      0.99       480
+          30       0.84      0.95      0.89       517
+          31       0.90      0.94      0.92       525
+          32       0.97      0.98      0.98       506
+          33       0.94      0.99      0.96       452
+          34       0.99      1.00      0.99       539
+          35       0.99      0.98      0.99       474
+          36       0.97      0.99      0.98       380
+          38       0.95      0.99      0.97       394
+
+    accuracy                           0.96     14846
+   macro avg       0.97      0.93      0.94     14846
+weighted avg       0.97      0.96      0.96     14846
+
+
+--- Random Forest Results ---
+
+Training the Random Forest Model
+
+Done training the Random Forest Model
+
+Testing the Random Forest Model
+
+Done testing the Random Forest Model
+
+Random Forest Test Accuracy: 97.83%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.98      0.73      0.83        73
+           1       0.97      0.84      0.90       139
+           2       0.98      0.93      0.95        98
+           3       1.00      0.96      0.98       188
+           4       0.93      0.93      0.93       114
+           5       0.99      1.00      0.99       241
+           6       0.95      0.84      0.89       126
+           7       0.94      0.93      0.94       189
+           8       1.00      0.94      0.97       188
+           9       0.98      0.96      0.97       165
+          10       0.97      1.00      0.98       459
+          11       0.99      1.00      0.99       456
+          12       0.97      0.99      0.98       428
+          13       0.99      0.98      0.99       506
+          14       0.99      0.99      0.99       472
+          15       0.99      1.00      1.00       579
+          16       0.99      0.99      0.99       513
+          17       0.97      0.97      0.97       493
+          18       0.99      0.97      0.98       498
+          19       0.98      0.97      0.98       528
+          20       0.99      0.99      0.99       541
+          21       1.00      1.00      1.00       527
+          22       0.94      0.96      0.95       377
+          23       0.96      0.94      0.95       301
+          24       0.97      0.99      0.98       474
+          25       0.98      0.99      0.99       421
+          26       0.97      0.97      0.97       431
+          27       0.98      0.98      0.98       530
+          28       0.98      0.98      0.98       524
+          29       0.99      1.00      0.99       480
+          30       0.99      0.99      0.99       517
+          31       0.99      0.99      0.99       525
+          32       0.99      0.98      0.98       506
+          33       0.98      1.00      0.99       452
+          34       1.00      1.00      1.00       539
+          35       0.97      0.97      0.97       474
+          36       0.95      0.97      0.96       380
+          38       0.91      0.99      0.95       394
+
+    accuracy                           0.98     14846
+   macro avg       0.98      0.96      0.97     14846
+weighted avg       0.98      0.98      0.98     14846
+
+
+--- Random Forest Results ---
+
+Training the Random Forest Model
+
+Done training the Random Forest Model
+
+Testing the Random Forest Model
+
+Done testing the Random Forest Model
+
+Random Forest Test Accuracy: 97.83%
+
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.98      0.73      0.83        73
+           1       0.97      0.84      0.90       139
+           2       0.98      0.93      0.95        98
+           3       1.00      0.96      0.98       188
+           4       0.93      0.93      0.93       114
+           5       0.99      1.00      0.99       241
+           6       0.95      0.84      0.89       126
+           7       0.94      0.93      0.94       189
+           8       1.00      0.94      0.97       188
+           9       0.98      0.96      0.97       165
+          10       0.97      1.00      0.98       459
+          11       0.99      1.00      0.99       456
+          12       0.97      0.99      0.98       428
+          13       0.99      0.98      0.99       506
+          14       0.99      0.99      0.99       472
+          15       0.99      1.00      1.00       579
+          16       0.99      0.99      0.99       513
+          17       0.97      0.97      0.97       493
+          18       0.99      0.97      0.98       498
+          19       0.98      0.97      0.98       528
+          20       0.99      0.99      0.99       541
+          21       1.00      1.00      1.00       527
+          22       0.94      0.96      0.95       377
+          23       0.96      0.94      0.95       301
+          24       0.97      0.99      0.98       474
+          25       0.98      0.99      0.99       421
+          26       0.97      0.97      0.97       431
+          27       0.98      0.98      0.98       530
+          28       0.98      0.98      0.98       524
+          29       0.99      1.00      0.99       480
+          30       0.99      0.99      0.99       517
+          31       0.99      0.99      0.99       525
+          32       0.99      0.98      0.98       506
+          33       0.98      1.00      0.99       452
+          34       1.00      1.00      1.00       539
+          35       0.97      0.97      0.97       474
+          36       0.95      0.97      0.96       380
+          38       0.91      0.99      0.95       394
+
+    accuracy                           0.98     14846
+   macro avg       0.98      0.96      0.97     14846
+weighted avg       0.98      0.98      0.98     14846
+
